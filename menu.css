@@ -1,0 +1,90 @@
+/* ===========================
+   RESET & BODY
+=========================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #5a0027, #7b0038, #960048);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===========================
+   DECORATIONS
+=========================== */
+.decorations { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+
+/* Flower Styling */
+.flower { position: absolute; width: 90px; z-index: 2; }
+.f2 { transform: translate(45px, 45px) scale(0.9); }
+
+/* Corner Offsets for F2 */
+.corner-top-left .f2 { transform: translate(45px, 45px) scale(0.9); }
+.corner-top-right .f2 { transform: translate(-45px, 45px) scale(0.9); }
+.corner-bottom-left .f2 { transform: translate(45px, -45px) scale(0.9); }
+.corner-bottom-right .f2 { transform: translate(-45px, -45px) scale(0.9); }
+
+/* Standard Corner Positions */
+.corner-top-left { top: 5px; left: 5px; }
+.corner-top-right { top: 5px; right: 5px; transform: scaleX(-1); }
+.corner-bottom-left { bottom: 5px; left: 5px; transform: scaleY(-1); }
+.corner-bottom-right { bottom: 5px; right: 5px; transform: scale(-1, -1); }
+
+/* Polaroid Styling */
+.polaroid { 
+    position: absolute; background: white; padding: 10px 10px 25px 10px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); width: 120px; 
+}
+.polaroid img { width: 100%; height: 100px; object-fit: cover; }
+
+/* Left Sidebar (Scattered) */
+.p1 { top: 12%; left: 8%; transform: rotate(-8deg); }
+.p2 { top: 25%; left: 12%; transform: rotate(5deg); }
+.p3 { top: 38%; left: 8%; transform: rotate(-3deg); }
+.p4 { top: 51%; left: 13%; transform: rotate(7deg); }
+.p5 { top: 64%; left: 9%; transform: rotate(-5deg); }
+.p6 { top: 77%; left: 12%; transform: rotate(4deg); }
+.p7 { bottom: 5%; left: 8%; transform: rotate(-9deg); }
+
+/* Right Sidebar (Scattered) */
+.p8 { top: 12%; right: 8%; transform: rotate(8deg); }
+.p9 { top: 25%; right: 12%; transform: rotate(-5deg); }
+.p10 { top: 38%; right: 8%; transform: rotate(4deg); }
+.p11 { top: 51%; right: 13%; transform: rotate(-7deg); }
+.p12 { top: 64%; right: 9%; transform: rotate(6deg); }
+.p13 { top: 77%; right: 12%; transform: rotate(-4deg); }
+
+/* ===========================
+   CONTENT
+=========================== */
+.container { width: 90%; max-width: 800px; text-align: center; z-index: 5; }
+
+h1 { 
+    font-family: 'Pacifico', cursive; 
+    font-size: 64px; color: white; 
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffd700, 0 0 30px #ff8c00; 
+}
+p { color: #ffe6ef; font-size: 20px; margin-bottom: 50px; }
+
+/* Navigation Items */
+.buttons { display: flex; justify-content: center; gap: 80px; z-index: 5; }
+.nav-item { text-decoration: none; color: white; font-size: 60px; text-align: center; transition: 0.3s; }
+.nav-item span { font-size: 20px; font-family: 'Poppins', sans-serif; opacity: 0.9; display: block; margin-top: 10px; }
+.nav-item:hover { transform: scale(1.2); }
+
+/* ===========================
+   GOLDEN RAIN EFFECT
+=========================== */
+.sparkle { 
+    position: absolute; color: #ffd700; font-size: 12px; 
+    animation: rain 5s linear infinite; z-index: 2; 
+}
+@keyframes rain { 
+    0% { transform: translateY(-50px) rotate(45deg); opacity: 0; } 
+    50% { opacity: 1; } 
+    100% { transform: translateY(100vh) rotate(45deg); opacity: 0; } 
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <audio id="bg-music" loop></audio>
+    <script>
+        const audio = document.getElementById('bg-music');
+        
+        // Updated with your specific filenames
+        const songs = {
+            'menu.html': 'menu.mp3',
+            'letter.html': 'letter.mp3',
+            'flower.html': 'flower.mp3'
+        };
+
+        // Listen for requests from other pages
+        window.addEventListener("message", (event) => {
+            if (event.data.action === "changeSong") {
+                const newSrc = songs[event.data.page];
+                // Only change if it's a new song
+                if (newSrc && audio.src.indexOf(newSrc) === -1) {
+                    audio.src = newSrc;
+                    audio.play().catch(() => {});
+                }
+            } else if (event.data.action === "stop") {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        });
+    </script>
+</body>
+</html>

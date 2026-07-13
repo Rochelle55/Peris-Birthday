@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="letter.css">
+</head>
+<body>
+    <iframe src="music-manager.html" style="display:none;" id="music-frame"></iframe>
+    <!-- One Video and One Picture -->
+    <div class="side-media left">
+        <video src="vid 1.mp4" autoplay loop muted playsinline></video>
+    </div>
+    <div class="side-media right">
+        <img src="letter image.jpeg" alt="Memory">
+    </div>
+
+    <div class="letter-container">
+        <h1 class="title">My Dearest Queen 👑,</h1>
+        <div id="typewriter" class="letter-text">
+            You are one of the most important people in my life. You constantly make me want to become a better version of myself and for that I am grateful. You have such a beautiful aura and I wish there were more people like you in this world. You are strong, beautiful as fuck,sexy, a baddie for days the compliments will never stop. Your smile could brighten up any room and you make all the bad feels go away with just your presence. You ground people with your words and are willing to listen to whatever nonsense I bring to you that day. We have been friends for 2 years now, and I know in my heart and soul that I could not have asked for anyone better. You Peris are the most AMAZING, GORGEOUS, SHARP, PHENOMENAL person I have ever met. There are no words that can truly describe you.
+
+Happy Birthday Peris.
+WE LOVE YOU ❤️.
+
+        </div>
+        <a href="menu.html" class="back-btn">Back to Menu</a>
+    </div>
+
+    <script src="letter.js"></script>
+    <script>
+    const musicFrame = document.getElementById('music-frame');
+    const currentPage = window.location.pathname.split("/").pop();
+    
+    // Tell the manager to switch the song
+    musicFrame.contentWindow.postMessage({action: "changeSong", page: currentPage}, "*");
+</script>
+</body>
+</html>

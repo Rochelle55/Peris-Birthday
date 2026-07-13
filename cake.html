@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Video Album</title>
+    <link rel="stylesheet" href="cake.css">
+</head>
+<body>
+
+    <!-- Hidden Music Manager -->
+    <iframe src="music-manager.html" style="display:none;" id="music-frame"></iframe>
+
+    <div class="main-wrapper">
+        <!-- Left Video -->
+        <video class="side-video" controls><source src="nafisa.mp4" type="video/mp4"></video>
+
+        <!-- Button -->
+        <a href="menu.html" class="back-btn">Back to Menu</a>
+
+        <!-- Right Video -->
+        <video class="side-video" controls><source src="rochelle.mp4" type="video/mp4"></video>
+    </div>
+
+    <!-- Stop Music Script -->
+    <script>
+        const musicFrame = document.getElementById('music-frame');
+        musicFrame.contentWindow.postMessage({action: "stop"}, "*");
+    </script>
+</body>
+</html>

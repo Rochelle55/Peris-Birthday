@@ -1,0 +1,62 @@
+/* Background setup */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Replace 'background.jpg' with your actual image filename */
+    background-image: url('background.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Layout for videos and button */
+.main-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px; 
+    padding: 20px;
+    width: 100%;
+}
+
+/* Video styling */
+.side-video {
+    width: 350px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    border: 3px solid white;
+}
+
+/* Back button styling */
+.back-btn {
+    padding: 15px 30px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+/* Responsive: stack items on small screens */
+@media (max-width: 800px) {
+    .main-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .side-video {
+        width: 80%;
+    }
+}

@@ -1,0 +1,487 @@
+/* =========================
+   Reset
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* =========================
+   Body
+========================= */
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #2b0000,
+        #4d0000,
+        #650000,
+        #3b0000
+    );
+
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+
+    position:relative;
+}
+
+/* =========================
+   Animated Background
+========================= */
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* =========================
+   Rose Border
+========================= */
+
+body::before{
+
+    content:"🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹";
+
+    position:absolute;
+
+    top:10px;
+    left:0;
+
+    width:100%;
+
+    text-align:center;
+
+    font-size:32px;
+
+    letter-spacing:6px;
+
+}
+
+body::after{
+
+    content:"🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹 🌹";
+
+    position:absolute;
+
+    bottom:10px;
+    left:0;
+
+    width:100%;
+
+    text-align:center;
+
+    font-size:32px;
+
+    letter-spacing:6px;
+
+}
+
+/* =========================
+   Container
+========================= */
+
+.container{
+
+    text-align:center;
+
+    z-index:10;
+
+    position:relative;
+
+}
+
+.container::before{
+
+    content:
+    "🌹\A🌹\A🌹\A🌹\A🌹\A🌹\A🌹\A🌹";
+
+    white-space:pre;
+
+    position:fixed;
+
+    left:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:32px;
+
+    line-height:60px;
+
+}
+
+.container::after{
+
+    content:
+    "🌹\A🌹\A🌹\A🌹\A🌹\A🌹\A🌹\A🌹";
+
+    white-space:pre;
+
+    position:fixed;
+
+    right:20px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:32px;
+
+    line-height:60px;
+
+}
+
+/* =========================
+   Title
+========================= */
+
+.title{
+
+    font-family:'Pacifico',cursive;
+
+    font-size:65px;
+
+    color:#ffe5e5;
+
+    margin-bottom:15px;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,.2),
+        0 0 25px rgba(255,0,60,.4);
+
+    animation:floatTitle 3s ease-in-out infinite;
+
+}
+
+.subtitle{
+
+    font-size:20px;
+
+    color:#f5dcdc;
+
+    margin-bottom:60px;
+
+}
+
+@keyframes floatTitle{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* =========================
+   Envelope
+========================= */
+
+.envelope{
+
+    width:300px;
+
+    height:200px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    margin:auto;
+
+    transition:.5s;
+
+}
+
+.envelope:hover{
+
+    transform:scale(1.05);
+
+}
+
+.bottom{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    background:#8b0000;
+
+    border-radius:10px;
+
+    z-index:1;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.45);
+
+}
+
+.top-flap{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    background:#b3001b;
+
+    clip-path:polygon(0 0,50% 55%,100% 0);
+
+    transform-origin:top;
+
+    transition:1s;
+
+    z-index:3;
+
+}
+
+.letter{
+
+    position:absolute;
+
+    width:92%;
+
+    height:88%;
+
+    background:white;
+
+    left:4%;
+
+    top:6%;
+
+    border-radius:10px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    transition:1s;
+
+    z-index:2;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.2);
+
+}
+
+.letter h2{
+
+    color:#8b0000;
+
+    margin-bottom:10px;
+
+}
+
+.letter p{
+
+    color:#666;
+
+}
+
+.envelope.open .top-flap{
+
+    transform:rotateX(180deg);
+
+}
+
+.envelope.open .letter{
+
+    transform:translateY(-130px);
+
+}
+
+/* =========================
+   Floating Hearts
+========================= */
+
+.hearts{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.hearts span{
+
+    position:absolute;
+
+    bottom:-100px;
+
+    font-size:30px;
+
+    animation:heartFloat linear infinite;
+
+}
+
+.hearts span:nth-child(1){left:8%;animation-duration:8s;}
+.hearts span:nth-child(2){left:20%;animation-duration:11s;}
+.hearts span:nth-child(3){left:35%;animation-duration:9s;}
+.hearts span:nth-child(4){left:50%;animation-duration:13s;}
+.hearts span:nth-child(5){left:65%;animation-duration:10s;}
+.hearts span:nth-child(6){left:80%;animation-duration:12s;}
+.hearts span:nth-child(7){left:92%;animation-duration:9s;}
+
+@keyframes heartFloat{
+
+    0%{
+
+        transform:translateY(0) rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(-120vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =========================
+   Sparkles
+========================= */
+
+.sparkles::before,
+.sparkles::after{
+
+    content:"✨";
+
+    position:absolute;
+
+    font-size:36px;
+
+    animation:sparkle 4s infinite ease-in-out;
+
+}
+
+.sparkles::before{
+
+    top:18%;
+
+    left:12%;
+
+}
+
+.sparkles::after{
+
+    bottom:18%;
+
+    right:12%;
+
+    animation-delay:2s;
+
+}
+
+@keyframes sparkle{
+
+    0%,100%{
+
+        opacity:.4;
+
+        transform:scale(.8);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.4);
+
+    }
+
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media(max-width:768px){
+
+.title{
+
+    font-size:45px;
+
+}
+
+.subtitle{
+
+    font-size:17px;
+
+}
+
+.envelope{
+
+    width:240px;
+
+    height:170px;
+
+}
+
+.container::before,
+.container::after{
+
+    font-size:22px;
+
+    line-height:42px;
+
+}
+
+body::before,
+body::after{
+
+    font-size:22px;
+
+}
+
+}

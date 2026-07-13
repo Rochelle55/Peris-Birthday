@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Memories</title>
+    <link rel="stylesheet" href="flower.css">
+</head>
+<body>
+    <iframe src="music-manager.html" style="display:none;" id="music-frame"></iframe>
+    <!-- Corner Orchids -->
+    <img src="peonies.png" class="orchid corner-top-left"><img src="peonies.png" class="orchid corner-top-left f2">
+    <img src="peonies.png" class="orchid corner-top-right"><img src="peonies.png" class="orchid corner-top-right f2">
+    <img src="peonies.png" class="orchid corner-bottom-left"><img src="peonies.png" class="orchid corner-bottom-left f2">
+    <img src="peonies.png" class="orchid corner-bottom-right"><img src="peonies.png" class="orchid corner-bottom-right f2">
+
+    <div class="album-page">
+        <div class="polaroid"><img src="image 1.jpeg"></div>
+        <div class="polaroid"><img src="image 10.jpeg"></div>
+        <div class="polaroid"><img src="image 11.jpeg"></div>
+        <div class="polaroid"><img src="image 13.jpeg"></div>
+        <div class="polaroid"><img src="image 12.jpeg"></div>
+        <div class="polaroid"><img src="image 2.jpeg"></div>
+        <div class="polaroid"><img src="image 3.jpeg"></div>
+        <div class="polaroid"><img src="image 5.jpeg"></div>
+        <div class="polaroid"><img src="image 6.jpeg"></div>
+        <div class="polaroid"><img src="image 7.jpeg"></div>
+        <div class="polaroid"><img src="image 8.jpeg"></div>
+        <div class="polaroid"><img src="image 9.jpeg"></div>
+    </div>
+
+    <a href="menu.html" class="back-btn">Back to Menu</a>
+
+    <script src="flower.js"></script>
+    <script>
+    const musicFrame = document.getElementById('music-frame');
+    const currentPage = window.location.pathname.split("/").pop();
+    
+    // Tell the manager to switch the song
+    musicFrame.contentWindow.postMessage({action: "changeSong", page: currentPage}, "*");
+</script>
+</body>
+</html>

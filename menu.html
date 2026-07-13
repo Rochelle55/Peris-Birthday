@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+    <iframe src="music-manager.html" style="display:none;" id="music-frame"></iframe>
+   <div class="decorations">
+    <img src="lil3.png" class="flower corner-top-left f1" alt="flower">
+    <img src="lil3.png" class="flower corner-top-left f2" alt="flower">
+    
+    <img src="lil3.png" class="flower corner-top-right f1" alt="flower">
+    <img src="lil3.png" class="flower corner-top-right f2" alt="flower">
+    
+    <img src="lil3.png" class="flower corner-bottom-left f1" alt="flower">
+    <img src="lil3.png" class="flower corner-bottom-left f2" alt="flower">
+    
+    <img src="lil3.png" class="flower corner-bottom-right f1" alt="flower">
+    <img src="lil3.png" class="flower corner-bottom-right f2" alt="flower">
+    
+    </div>
+
+        <div class="polaroid p1"><img src="image 1.jpeg" alt="Memory"></div>
+        <div class="polaroid p3"><img src="image 6.jpeg" alt="Memory"></div>
+        <div class="polaroid p5"><img src="image 5.jpeg" alt="Memory"></div>
+        <div class="polaroid p8"><img src="image 8.jpeg" alt="Memory"></div>
+        <div class="polaroid p10"><img src="image 7.jpeg" alt="Memory"></div>
+        <div class="polaroid p12"><img src="image 12.jpeg" alt="Memory"></div>
+        
+    </div>
+
+    <div class="container">
+        <h1>These are for you</h1>
+        <p>Select a gift to see what's inside</p>
+        <div class="buttons">
+            <a href="letter.html" class="nav-item">💌 <br><span>Message</span></a>
+            <a href="flower.html" class="nav-item">🌸 <br><span>Flower</span></a>
+            <a href="cake.html" class="nav-item">🍰 <br><span>Cake</span></a>
+        </div>
+    </div>
+
+    <script src="menu.js"></script>
+    <script>
+    const musicFrame = document.getElementById('music-frame');
+    const currentPage = window.location.pathname.split("/").pop();
+    
+    // Tell the manager to switch the song
+    musicFrame.contentWindow.postMessage({action: "changeSong", page: currentPage}, "*");
+</script>
+
+</body>
+</html>

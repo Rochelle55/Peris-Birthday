@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <iframe src="music-manager.html" style="display:none;" id="music-frame"></iframe>
+    <div class="hearts">
+        <span>❤️</span>
+        <span>💖</span>
+        <span>💕</span>
+        <span>💗</span>
+        <span>💓</span>
+        <span>❤️</span>
+        <span>💖</span>
+    </div>
+
+    <div class="container">
+
+        <h1 class="title">
+            Happy Birthday
+        </h1>
+
+        <p class="subtitle">
+            I made something special just for you...
+        </p>
+
+        <a href="menu.html" style="text-decoration: none; display: block;">
+            <div class="envelope" id="envelope">
+
+                <div class="letter">
+                    <h2>For You ❤️</h2>
+                    <p>Click to open</p>
+                </div>
+
+                <div class="bottom"></div>
+
+            </div>
+        </a>
+
+    </div>
+
+    <div class="sparkles"></div>
+
+    <script src="script.js"></script>
+    <script>
+    document.getElementById('open-btn').addEventListener('click', () => {
+        const musicFrame = document.getElementById('music-frame');
+        // Start playing the menu song immediately when they click open
+        musicFrame.contentWindow.postMessage({action: "changeSong", page: "menu.html"}, "*");
+    });
+</script>
+
+</body>
+</html>
